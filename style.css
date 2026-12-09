@@ -1,0 +1,78 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  height: 100vh;
+  overflow-x: hidden;
+  background-color: #e8f4f8; /* Светлое небо */
+  border-bottom: 40px solid #4a4a4a; /* Дорога внизу экрана */
+  position: relative;
+}
+
+/* Основной корпус машины (ширина ровно 200px) */
+.car {
+  width: 200px;
+  height: 45px;
+  background-color: #2ecc71; /* Зеленый цвет */
+  border-radius: 12px 22px 6px 6px;
+  position: absolute;
+  bottom: 20px; /* Высота над дорогой для колес */
+  left: -200px; /* Старт за левым краем экрана */
+  animation: drive 3s ease-out forwards;
+}
+
+/* Крыша машины */
+.car::before {
+  content: "";
+  width: 105px;
+  height: 35px;
+  background-color: #27ae60;
+  border-radius: 18px 25px 0 0;
+  position: absolute;
+  top: -33px;
+  left: 38px;
+}
+
+/* Окно */
+.car::after {
+  content: "";
+  width: 85px;
+  height: 23px;
+  background-color: #d6eaf8;
+  border-radius: 12px 18px 2px 2px;
+  position: absolute;
+  top: -26px;
+  left: 48px;
+}
+
+/* Колеса */
+.wheel {
+  width: 40px;
+  height: 40px;
+  background-color: #000000; /* Сплошной черный цвет */
+  border-radius: 50%;
+  position: absolute;
+  bottom: -20px;
+}
+
+.wheel-left {
+  left: 25px;
+}
+
+.wheel-right {
+  right: 25px;
+}
+
+/* Анимация выезда слева и остановки за 50px до правого края */
+@keyframes drive {
+  0% {
+    left: -200px;
+  }
+  100% {
+    /* 100% ширины экрана минус 200px (ширина авто) минус 50px (отступ) = 250px */
+    left: calc(100vw - 250px);
+  }
+}
